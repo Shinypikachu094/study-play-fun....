@@ -91,7 +91,7 @@ const server = http.createServer((req, res) => {
   const file = path.resolve(ROOT, relative);
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return reply(res, 404, 'Not found', 'text/plain; charset=utf-8');
   let content = fs.readFileSync(file);
-  if (path.basename(file) === 'study.html') content = Buffer.from(content.toString('utf8').replace('</body>', '<script src="openai-coach.js?v=20261115-3"></script></body>'));
+  if (path.basename(file) === 'study.html') content = Buffer.from(content.toString('utf8').replace('</body>', '<script src="openai-coach.js?v=20261207-4"></script></body>'));
   if (path.basename(file) === 'coin-pusher.html') content = Buffer.from(content.toString('utf8').replace('</body>', '<script src="coin-pusher-upgrade.js"></script></body>'));
   reply(res, 200, content, MIME[path.extname(file)] || 'application/octet-stream');
 });
