@@ -7,7 +7,7 @@ function readText(name) {
 }
 
 function readModel() {
-  return 'gpt-6-luna';
+  return 'gpt-5.6-luna';
 }
 
 function latestStudentMessage(question) {

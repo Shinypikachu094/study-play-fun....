@@ -18,7 +18,7 @@ function loadEnv() {
 function readModel() {
   const text = fs.readFileSync(path.join(__dirname, 'NOTES.md'), 'utf8');
   const match = text.match(/gpt-[\w.-]*luna[\w.-]*/i);
-  return match ? match[0] : 'gpt-6-luna';
+  return match ? match[0] : 'gpt-5.6-luna';
 }
 function readBrief() { return fs.readFileSync(path.join(__dirname, 'BRIEF.md'), 'utf8'); }
 function reply(res, status, body, type = 'application/json; charset=utf-8') { res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(body); }
