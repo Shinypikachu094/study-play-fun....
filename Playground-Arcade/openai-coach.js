@@ -267,12 +267,17 @@
   prompt.style.cssText = 'width:100%;min-height:220px;margin:0;border:2px solid #dfe3f4;border-radius:24px;padding:22px 24px;font-size:18px;line-height:1.5;background:#fff;color:#182044;resize:vertical;outline:none;';
   panel.appendChild(chat);
   panel.appendChild(prompt);
+  const resizeHint = document.createElement('p');
+  resizeHint.className = 'coach-resize-hint';
+  resizeHint.textContent = '↕ Drag the bottom-right corner to resize the chat box';
+  resizeHint.style.cssText = 'margin:7px 4px 0;color:#69738d;font:700 12px system-ui;';
+  panel.appendChild(resizeHint);
   panel.appendChild(privacyNote);
 
   let chatCollapsed = false;
   chatToggle.onclick = () => {
     chatCollapsed = !chatCollapsed;
-    [resetChat, chat, prompt, privacyNote].forEach((element) => {
+    [resetChat, chat, prompt, resizeHint, privacyNote].forEach((element) => {
       element.style.display = chatCollapsed ? 'none' : '';
     });
     chatToggle.setAttribute('aria-expanded', String(!chatCollapsed));
