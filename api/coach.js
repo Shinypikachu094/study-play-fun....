@@ -48,7 +48,11 @@ module.exports = async function coach(req, res) {
         body: JSON.stringify(body),
       });
     }
-    if (!response.ok) return json(res, 502, { error: `OpenAI request failed (${response.status}).` });
+    if (!response.ok) {
+      let errorPayload = null;
+      try { errorPayload = await response.json(); } catch { /* use status fallback */ }
+      return json(res, 502, { error: errorPayload?.error?.message || `OpenAI request failed (${response.status}).` });
+    }
     const data = await response.json();
     const answer = data.choices?.[0]?.message?.content?.trim();
     if (!answer) return json(res, 502, { error: 'OpenAI returned an empty answer.' });
