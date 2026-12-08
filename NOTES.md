@@ -47,6 +47,10 @@ After each save point, push it to GitHub.
 
 Vercel serves the Arcade files without a build step. The `vercel.json` rewrites the site root to the Arcade homepage and keeps the game files in `Playground-Arcade`.
 
+Live Vercel site: https://study-play-fun-livid.vercel.app
+
+Vercel gets `KEYGEN_URL` and `KEYGEN_TOKEN` from its server-only environment variables for Production and Preview.
+
 The online Study Quest Coach uses the small Vercel functions in `api/coach.js` and `api/getKey.js`. Vercel serves the files without a build step. Set `KEYGEN_URL` and `KEYGEN_TOKEN` as server-only environment variables. `api/getKey.js` uses them to retrieve a temporary AI key from MindDo; the AI key and MindDo token never enter the game or GitHub. Never upload `.env` or paste any key into code.
 
 The local `node playground-server.js` helper still works on this computer and continues reading the local `.env` file.
