@@ -59,7 +59,36 @@
     layout.style.display = 'block';
     panel.style.position = 'static';
     panel.style.marginTop = '18px';
+    panel.style.width = '100%';
   }
+  const widthToggle = document.createElement('button');
+  widthToggle.type = 'button';
+  widthToggle.className = 'coach-width-toggle';
+  widthToggle.style.cssText = 'border:1px solid #dfe3f4;border-radius:999px;background:#fff;color:#4e57cf;font:800 13px system-ui;cursor:pointer;padding:8px 12px;margin:0;';
+  let chatWide = true;
+  function applyChatWidth() {
+    if (!layout) return;
+    if (chatWide) {
+      layout.style.width = 'min(1180px, calc(100vw - 30px))';
+      layout.style.maxWidth = 'none';
+      layout.style.position = 'relative';
+      layout.style.left = '50%';
+      layout.style.transform = 'translateX(-50%)';
+      widthToggle.textContent = 'Narrow chat';
+      widthToggle.setAttribute('aria-expanded', 'true');
+    } else {
+      layout.style.width = '';
+      layout.style.maxWidth = '';
+      layout.style.position = '';
+      layout.style.left = '';
+      layout.style.transform = '';
+      widthToggle.textContent = 'Widen chat';
+      widthToggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+  widthToggle.onclick = () => { chatWide = !chatWide; applyChatWidth(); };
+  chatControls.append(widthToggle);
+  applyChatWidth();
   function improveBrainstormEditor() {
     if (typeof brain === 'undefined' || typeof saveBrain !== 'function') return;
     const ideaTitle = document.getElementById('idea-title');
