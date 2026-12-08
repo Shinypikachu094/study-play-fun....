@@ -3,12 +3,11 @@ const path = require('path');
 const { getKey, invalidateKey } = require('./getKey');
 
 function readText(name) {
-  return fs.readFileSync(path.join(process.cwd(), name), 'utf8');
+  return fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 }
 
 function readModel() {
-  const notes = readText('NOTES.md');
-  return notes.match(/gpt-[\w.-]*luna[\w.-]*/i)?.[0] || 'gpt-6-luna';
+  return 'gpt-6-luna';
 }
 
 function latestStudentMessage(question) {
