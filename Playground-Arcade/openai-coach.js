@@ -36,6 +36,13 @@
 
   if (label) label.textContent = 'Real OpenAI coach';
   if (copy) copy.textContent = 'Ask anything about schoolwork, studying, or brainstorming. Replies stay in chat unless you explicitly ask to make one a study note.';
+  const chatToggle = document.createElement('button');
+  chatToggle.type = 'button';
+  chatToggle.className = 'coach-chat-toggle';
+  chatToggle.setAttribute('aria-expanded', 'true');
+  chatToggle.textContent = 'Collapse chat';
+  chatToggle.style.cssText = 'border:1px solid #dfe3f4;border-radius:999px;background:#fff;color:#4e57cf;font:800 13px system-ui;cursor:pointer;padding:8px 12px;margin:4px 0 8px;';
+  panel.insertBefore(chatToggle, panel.querySelector('.ai-actions') || prompt);
   const resetChat = document.createElement('button');
   resetChat.type = 'button';
   resetChat.textContent = 'Start fresh chat';
@@ -261,6 +268,16 @@
   panel.appendChild(chat);
   panel.appendChild(prompt);
   panel.appendChild(privacyNote);
+
+  let chatCollapsed = false;
+  chatToggle.onclick = () => {
+    chatCollapsed = !chatCollapsed;
+    [resetChat, chat, prompt, privacyNote].forEach((element) => {
+      element.style.display = chatCollapsed ? 'none' : '';
+    });
+    chatToggle.setAttribute('aria-expanded', String(!chatCollapsed));
+    chatToggle.textContent = chatCollapsed ? 'Expand chat' : 'Collapse chat';
+  };
 
   function renderChat() {
     chat.replaceChildren();
