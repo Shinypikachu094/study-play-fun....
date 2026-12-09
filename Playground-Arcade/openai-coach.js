@@ -306,6 +306,16 @@
   panel.appendChild(privacyNote);
 
   let chatCollapsed = false;
+  const motivationButton = document.createElement('button');
+  motivationButton.type = 'button';
+  motivationButton.className = 'coach-motivation-button';
+  motivationButton.textContent = 'Get motivation tip';
+  motivationButton.style.cssText = 'border:1px solid #f1c85b;border-radius:999px;background:#fff8d8;color:#725b1a;font:800 13px system-ui;cursor:pointer;padding:8px 12px;margin:0;';
+  motivationButton.onclick = () => {
+    if (chatCollapsed) chatToggle.click();
+    askCoach('I feel stuck. Give me one short, encouraging motivation tip for studying and one tiny school-related next step. Do not ask for private information.');
+  };
+  chatControls.append(motivationButton);
   chatToggle.onclick = () => {
     chatCollapsed = !chatCollapsed;
     [resetChat, chat, prompt, resizeHint, privacyNote].forEach((element) => {
