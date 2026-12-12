@@ -35,7 +35,7 @@
   const historyText = () => conversation.slice(-8).map((message) => `${message.role === 'student' ? 'Student' : 'Coach'}: ${message.content}`).join('\n');
 
   if (label) label.textContent = 'Real OpenAI coach';
-  if (copy) copy.textContent = 'Ask anything about schoolwork, studying, or brainstorming. Replies stay in chat unless you explicitly ask to make one a study note.';
+  if (copy) { copy.textContent = 'Ask anything about schoolwork, studying, or brainstorming. Replies stay in chat unless you explicitly ask to make one a study note.'; copy.style.color = '#46516d'; }
   const chatToggle = document.createElement('button');
   chatToggle.type = 'button';
   chatToggle.className = 'coach-chat-toggle';
@@ -288,10 +288,11 @@
 
   const chat = document.createElement('div');
   chat.className = 'coach-chat-history';
-  chat.style.cssText = 'display:flex;flex-direction:column;gap:12px;max-height:520px;min-height:180px;overflow:auto;margin:16px 0 12px;padding:8px 4px;';
+  chat.style.cssText = 'display:flex;flex-direction:column;gap:12px;max-height:520px;min-height:180px;overflow:auto;margin:16px 0 12px;padding:8px 4px;color:#394765;';
   const privacyNote = document.createElement('p');
   privacyNote.className = 'small';
   privacyNote.textContent = 'Saved on this device for Coach context. Say “make that a study note” when you want to save a reply. Do not type private information.';
+  privacyNote.style.color = '#46516d';
   prompt.placeholder = 'Ask anything';
   prompt.rows = 3;
   prompt.maxLength = 12000;
@@ -301,7 +302,7 @@
   const resizeHint = document.createElement('p');
   resizeHint.className = 'coach-resize-hint';
   resizeHint.textContent = '↕ Drag the bottom-right corner to resize the chat box';
-  resizeHint.style.cssText = 'margin:7px 4px 0;color:#69738d;font:700 12px system-ui;';
+  resizeHint.style.cssText = 'margin:7px 4px 0;color:#46516d;font:700 12px system-ui;';
   panel.appendChild(resizeHint);
   panel.appendChild(privacyNote);
 
