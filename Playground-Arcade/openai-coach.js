@@ -187,7 +187,8 @@
     addButton.onclick = () => {
       if (typeof studyGet !== 'function' || typeof studySave !== 'function') return;
       const state = studyGet();
-      todayGoals.goals.forEach((goal) => { if (!state.tasks.some((task) => task.text === goal)) state.tasks.push({ id: Date.now() + Math.random(), text: goal, done: false }); });
+      const newTasks = todayGoals.goals.filter((goal) => !state.tasks.some((task) => task.text === goal)).map((goal) => ({ id: Date.now() + Math.random(), text: goal, done: false }));
+      state.tasks = [...newTasks, ...state.tasks];
       studySave(state);
       if (typeof render === 'function') render();
       arcadeAddXP(10, 'todayGoals');
